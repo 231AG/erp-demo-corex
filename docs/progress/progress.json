@@ -1,0 +1,10 @@
+{
+  "phase": "P1",
+  "status": "running",
+  "completedIds": [
+    "P0"
+  ],
+  "lastVerifiedCommit": "0fee04280e910ef7210f287f19a8c8ad10d59e4e",
+  "nextTask": "P1 foundation and recovery verification",
+  "approvalRecord": "Owner approved 2026-12-15 with inclusive USD 500,000 threshold and Cloud-first handoff."
+}
