@@ -74,7 +74,7 @@ export interface Supplier {
 }
 const audit = (db: Workspace, actor: string, record: string, action: string) =>
   db.events.add({ actor, record, action, at: new Date().toISOString() });
-async function userFor(
+export async function userFor(
   db: Workspace,
   id: string,
   roles: Role[],

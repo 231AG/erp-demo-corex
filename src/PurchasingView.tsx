@@ -659,6 +659,11 @@ export function PurchasingView({
           <p>
             {po.project} · <a href={href(po.req)}>{po.req}</a> · {po.rfq}
           </p>
+          {po.status === "Issued" && (
+            <p>
+              <a href={"#/Inventory/" + po.id}>Receipts and invoice matching</a>
+            </p>
+          )}
           <LineTable items={po.lines} currency={po.currency} rate={po.rate} />
           <button className="noPrint" onClick={() => window.print()}>
             Print PO

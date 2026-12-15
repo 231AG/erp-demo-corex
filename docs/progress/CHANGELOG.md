@@ -7,3 +7,5 @@ P1 Cloud · Browser workspace, scoped role switching, approval register, atomic 
 P2A · Project approval, weighted milestones, budget, BOQ and site report review.
 
 P2B · Requisition review, RFQs, independent award, supplier management, issued orders and budget reservation.
+
+P2C · Receive stock, issue FIFO lots and match supplier invoices

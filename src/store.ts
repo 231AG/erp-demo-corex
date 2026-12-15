@@ -1,3 +1,4 @@
+import type { Receipt, Lot, Issue, MatchedInvoice } from "./inventory";
 import {
   seedPurchasing,
   type Requisition,
@@ -42,6 +43,10 @@ export class Workspace extends Dexie {
   purchaseRequests!: Table<Requisition, string>;
   orders!: Table<Order, string>;
   suppliers!: Table<Supplier, string>;
+  receipts!: Table<Receipt, string>;
+  lots!: Table<Lot, string>;
+  issues!: Table<Issue, string>;
+  invoices!: Table<MatchedInvoice, string>;
   constructor(name = "corex-workspace") {
     super(name);
     this.version(1).stores({
@@ -74,6 +79,12 @@ export class Workspace extends Dexie {
       .upgrade(async (tx) => {
         await seedPurchasing(tx.db as Workspace);
       });
+    this.version(4).stores({
+      receipts: "id,order,project",
+      lots: "id,project,store",
+      issues: "id,project",
+      invoices: "id,order,project,status",
+    });
     this.on("populate", () => seed(this));
   }
 }

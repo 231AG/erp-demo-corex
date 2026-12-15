@@ -30,3 +30,14 @@ APOLLO reviewed the P1 and P2 data contracts. Reuse the receipt and issue journa
 - P3C. Derive reports from dated postings and outstanding balances at the requested cutoff. Reconcile the filtered screen, printable version and parsed exports. Before payroll the golden scenario has bank USD 231,000, AR USD 15,000, costs USD 90,400, budget available USD 89,600, assets and equity USD 246,000, trial balance USD 336,400 per side and operating cash flow negative USD 55,400. The payroll-inclusive targets are in docs/06.
 
 P2B · Verified. Next work — P2C receipts, FIFO issues and three-way matching.
+
+## P4 and P5 acceptance sequence
+
+APOLLO reviewed employee, journal and permission dependencies. Migrate the current directory in place, preserving employee IDs and existing activity.
+
+1. P4A verifies profiles, contract and assignment dates, unique attendance and reviewed corrections. Test overlapping leave, weekday counts and atomic balance deductions with supervisor and HR approval.
+2. P4B snapshots effective salary, approved overtime, deductions and project allocation. Keep each employee unique per payroll period across all batches.
+3. P4C uses distinct Payroll, HR, Finance and Executive actors. Test the selected employee separately from the 248-person directory. Approval recognizes USD 775 cost, USD 710 net payable and USD 65 deductions. Net payment leaves the deduction liability in place. Test self-service access through links, search and exports.
+4. P5 connects four dashboards, scoped approval details and alerts, audit, roles, sample documents and exports. Track all 69 references. Reconcile the filtered screen, PDF, XLSX and print view against source journal entries. Exercise the three golden stories from a clean browser reset and repeat the separate currency checks on an isolated fixture.
+
+P2C · Verified. Next work — P3A finance journal lifecycle and currency.

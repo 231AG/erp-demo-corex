@@ -1,3 +1,4 @@
+import { InventoryView } from "./InventoryView";
 import { PurchasingView } from "./PurchasingView";
 import {
   ProjectWorkspace,
@@ -12,6 +13,7 @@ import { money, type User } from "./model";
 import "./style.css";
 
 type Page =
+  | "Inventory"
   | "Purchasing"
   | "Overview"
   | "Projects"
@@ -21,6 +23,7 @@ type Page =
   | "Settings";
 const icons: Record<string, string> = {
   Overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  Inventory: "M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10",
   Purchasing: "M3 3h3l3 12h10l3-9H7 M10 20h1 M18 20h1",
   Projects: "M3 6h7l2 2h9v12H3z",
   Approvals: "M4 12l5 5L20 6",
@@ -126,7 +129,9 @@ function App() {
     state;
   const pages: Page[] = [
     "Overview",
-    ...(projects.length ? ["Projects" as Page, "Purchasing" as Page] : []),
+    ...(projects.length
+      ? ["Projects" as Page, "Purchasing" as Page, "Inventory" as Page]
+      : []),
     ...([
       "Administrator",
       "Executive",
@@ -338,6 +343,9 @@ function App() {
                 <ProjectProposals user={u} users={users} run={run} />
               </>
             ))}
+          {allowed && page === "Inventory" && (
+            <InventoryView key={projectId} user={u} id={projectId} run={run} />
+          )}
           {allowed && page === "Purchasing" && (
             <PurchasingView
               user={u}
