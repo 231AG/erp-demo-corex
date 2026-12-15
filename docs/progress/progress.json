@@ -1,10 +1,11 @@
 {
-  "phase": "P1",
-  "status": "running",
+  "phase": "P1 host verification / P2A",
+  "status": "ready",
   "completedIds": [
-    "P0"
+    "P0",
+    "P1-cloud"
   ],
-  "lastVerifiedCommit": "0fee04280e910ef7210f287f19a8c8ad10d59e4e",
-  "nextTask": "P1 foundation and recovery verification",
+  "lastVerifiedCommit": "31f5f0babe9d949cc5642f412ee3945da433e91f",
+  "nextTask": "P2A projects and budgets. Verify T19 separately on the authorized persistent host before claiming unattended operation.",
   "approvalRecord": "Owner approved 2026-12-15 with inclusive USD 500,000 threshold and Cloud-first handoff."
 }

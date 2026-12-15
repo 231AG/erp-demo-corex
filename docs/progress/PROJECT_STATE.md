@@ -1,3 +1,3 @@
 # Project state
 
-P0 approved on 2026-12-15. P1 is underway on Codex Cloud. The incoming baseline was 0fee042. Resolve the newest verified public checkpoint with `git log -1 -- docs/progress` and cross-check the audit log. A documentation checkpoint does not certify local application changes.
+P1 Cloud foundation accepted. Host scheduling verification T19 remains open. The next application increment is P2A, project proposals and the budget model. See TASK_QUEUE.md and docs/02. Run npm ci, npm test and npm run build. Check the current checkout against origin/main before editing. The source commit for this checkpoint is available with git log -1 -- docs/progress/PROJECT_STATE.md.

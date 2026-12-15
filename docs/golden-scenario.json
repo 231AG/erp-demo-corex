@@ -1,0 +1,111 @@
+{
+  "purpose": "Isolated fictional acceptance oracle, not a full seed database",
+  "currency": "USD",
+  "date": "2026-12-31",
+  "project": {
+    "id": "PRJ-001",
+    "contract": 250000,
+    "budget": 180000,
+    "budgetLines": {
+      "materials": 90000,
+      "labour": 60000,
+      "other": 30000
+    }
+  },
+  "openingJournal": [
+    {
+      "source": "capital",
+      "debit": "1000",
+      "credit": "3000",
+      "amount": 286400
+    },
+    {
+      "source": "prior-project-cost",
+      "debit": "5000",
+      "credit": "1000",
+      "amount": 86400
+    }
+  ],
+  "purchase": {
+    "id": "PR-0158",
+    "po": "PO-0342",
+    "grn": "GRN-0281",
+    "supplierInvoice": "SI-0045",
+    "quantity": 500,
+    "unitPrice": 8,
+    "total": 4000
+  },
+  "payroll": {
+    "employee": "EMP-0042",
+    "batch": "PAY-DEC-01",
+    "basic": 650,
+    "allowance": 75,
+    "overtimeHours": 2,
+    "overtimeRate": 25,
+    "fictionalDeduction": 65,
+    "gross": 775,
+    "net": 710
+  },
+  "revenue": {
+    "invoice": "INV-00124",
+    "receipt": "REC-0098",
+    "amount": 50000,
+    "paid": 35000
+  },
+  "expected": {
+    "baseline": {
+      "cash": 200000,
+      "projectActual": 86400,
+      "reservation": 0,
+      "available": 93600
+    },
+    "afterPO": {
+      "projectActual": 86400,
+      "reservation": 4000,
+      "available": 89600
+    },
+    "afterGRN": {
+      "inventory": 4000,
+      "grni": 4000,
+      "reservation": 4000,
+      "projectActual": 86400
+    },
+    "afterInvoice": {
+      "grni": 0,
+      "ap": 4000,
+      "inventory": 4000
+    },
+    "afterIssue": {
+      "inventory": 0,
+      "projectActual": 90400,
+      "reservation": 0,
+      "available": 89600
+    },
+    "final": {
+      "bank": 230290,
+      "ar": 15000,
+      "inventory": 0,
+      "ap": 0,
+      "grni": 0,
+      "netPayrollPayable": 0,
+      "deductionsPayable": 65,
+      "revenue": 50000,
+      "expenses": 91175,
+      "netProfit": -41175,
+      "assets": 245290,
+      "liabilities": 65,
+      "equity": 245225,
+      "tbDebits": 336465,
+      "tbCredits": 336465,
+      "operatingCashFlow": -56110,
+      "financingCashFlow": 286400,
+      "projectActual": 91175,
+      "available": 88825
+    }
+  },
+  "currencyTest": {
+    "sampleLrdPerUsd": 190,
+    "amountLrd": 19000,
+    "baseUsd": 100
+  }
+}

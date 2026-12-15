@@ -1,0 +1,13 @@
+# 04 — HR and payroll
+| ID | Capability / acceptance |
+|---|---|
+| HR-01 | Employee directory, create/edit draft fictional employee ID/name, department, position, supervisor, start/end, employment status, contract type, project/cost-centre assignment; HR verification. Unique ID/email, valid dates. |
+| HR-02 | Employee detail tabs: profile, contract sample, attendance, leave and restricted payroll. No real personal data or upload. Department/position list and add/edit within scope. |
+| HR-03 | Attendance entry (employee/date/status/time/overtime); no duplicate employee/day; corrections retain previous version and reviewer; nonnegative hours, approved overtime only used. |
+| HR-04 | Leave request checks balance, working days (demo Mon–Fri; no real holidays), overlapping requests; employee submits, supervisor reviews, HR approves; approved absence feeds attendance, decrement once, rejected leaves unchanged. |
+| PAY-01 | Salary structure effective date/currency, basic, allowance, overtime rate, fictional deductions. Salary change reviewed HR/Finance/Executive; immutable snapshot per batch. |
+| PAY-02 | Open period, select eligible active employees, calculate gross = basic + allowances + approved OT, net = gross − fictional deduction; no duplicate employee/period; negative net, missing salary or inconsistent allocation block. Gross cost allocated to project/department percentages total 100. |
+| PAY-03 | Payroll officer prepares, HR verifies, Finance reviews, Executive approves (separate actors). Approved batch locked, confidential simulated payslip; journal Dr payroll cost Cr net payroll payable Cr deductions payable exactly once on approval/post; record payment Dr payroll payable Cr bank. No actual salary disbursement. |
+| PAY-04 | Batch history, summary, variance for comparable fictional batches, payslip PDF/print and report access scope. Employee can see only own profile, leave, attendance and approved payslips through service. |
+
+Golden employee EMP-0042 Daniel K. Johnson (invented), $650 basic, $75 allowance, 2 approved hours × $25 = $50, $775 gross, $65 fictional deduction, $710 net. 100% PRJ-001. Deductions are not legal rates. Gross is employer cost in this simplified example; employer taxes/contributions excluded. Deductions liability remains $65 after net payment until separately settled (outside demo story). Salary and batch snapshots should never change when a later rule changes. Use 248 fictional employees for directory/headcount, but golden batch explicitly selected one employee only; never display it as total company payroll. No biometric devices, statutory claims, recruitment, performance, or native apps.

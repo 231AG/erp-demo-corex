@@ -1,0 +1,7 @@
+# Corex ERP engineering
+
+Start with docs/progress/RESUME.md and the current task queue. The owner approved the focused demo with an inclusive USD 500,000 additional approval threshold. Use the existing checkout. Preserve unfinished work. Confirm exclusive ownership before editing. A recovery invocation must own the local writer lock and match the configured session. A manual writer must pause automation and confirm that no scheduled or remote writer is running.
+
+ATLAS coordinates and integrates. APOLLO plans read-only. FORGE is the single implementation writer. SENTINEL independently audits actual results and records reproduction steps. Allow up to three correction and retest cycles before blocking affected work. Checkpoint each task in docs/progress and keep local session metadata in ignored .corex-local. Only ATLAS pushes verified phases to main. Inspect staged content, test the exact changes, verify remote SHA and check CI. Never force a push.
+
+Use docs/02 through 06 as functional requirements, docs/10 as acceptance gates and docs/14 as screen coverage. Use the fictional golden scenario for reconciliation. Roles simulate permissions within one browser. Keep private references, credentials, machine-specific logs and original designs outside Git and build assets. Use no real transactions, automatic spending or paid fallback. Public hosting requires confirmed eligibility. Vercel and DNS are final-stage work only.
