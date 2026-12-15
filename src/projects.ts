@@ -179,6 +179,11 @@ export async function projectDetail(db: Workspace, user: string, id: string) {
       budget,
       reports: await db.reports.where("project").equals(id).toArray(),
       requests: await db.requests.where("project").equals(id).toArray(),
+      purchasing: await db.purchaseRequests
+        .where("project")
+        .equals(id)
+        .toArray(),
+      orders: await db.orders.where("project").equals(id).toArray(),
     };
   });
 }

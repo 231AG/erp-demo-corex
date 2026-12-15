@@ -1,4 +1,10 @@
 import {
+  seedPurchasing,
+  type Requisition,
+  type Order,
+  type Supplier,
+} from "./purchasing";
+import {
   lines,
   initialPlan,
   type Plan,
@@ -33,6 +39,9 @@ export class Workspace extends Dexie {
   proposals!: Table<Proposal, string>;
   reports!: Table<Report, string>;
   reservations!: Table<Reservation, string>;
+  purchaseRequests!: Table<Requisition, string>;
+  orders!: Table<Order, string>;
+  suppliers!: Table<Supplier, string>;
   constructor(name = "corex-workspace") {
     super(name);
     this.version(1).stores({
@@ -55,6 +64,15 @@ export class Workspace extends Dexie {
       .upgrade(async (tx) => {
         const projects: Project[] = await tx.table("projects").toArray();
         await tx.table("plans").bulkAdd(projects.map(initialPlan));
+      });
+    this.version(3)
+      .stores({
+        purchaseRequests: "id,project,status",
+        orders: "id,&req,project",
+        suppliers: "id",
+      })
+      .upgrade(async (tx) => {
+        await seedPurchasing(tx.db as Workspace);
       });
     this.on("populate", () => seed(this));
   }
@@ -144,6 +162,7 @@ async function seed(db: Workspace) {
         name: kind + " " + String(i + 1).padStart(2, "0"),
       })),
     );
+  await seedPurchasing(db);
   await db.settings.add({ id: "approvalThreshold", value: initialThreshold });
   await db.journals.bulkAdd([
     {
@@ -368,6 +387,15 @@ export async function view(db: Workspace, id: string) {
         finance ||
         u.role === "Procurement officer",
     );
+    const projectIds = new Set(projects.map((p) => p.id));
+    const purchasingReviews = (await db.purchaseRequests.toArray()).filter(
+      (r) =>
+        projectIds.has(r.project) &&
+        ["Review", "Award review"].includes(r.status),
+    );
+    const orderReviews = (await db.orders.toArray()).filter(
+      (o) => projectIds.has(o.project) && o.status === "Draft",
+    );
     const events = (await db.events.orderBy("seq").reverse().toArray()).filter(
       (e) =>
         ["Administrator", "Internal auditor", "Executive"].includes(u.role) ||
@@ -380,6 +408,8 @@ export async function view(db: Workspace, id: string) {
       employees,
       journals,
       requests,
+      purchasingReviews,
+      orderReviews,
       events,
       threshold:
         u.role === "Administrator"

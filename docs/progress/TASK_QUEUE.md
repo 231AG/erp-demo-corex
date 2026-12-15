@@ -20,3 +20,13 @@ APOLLO reviewed the foundation model on 2026-12-15. Before P2 coding, check thes
 5. Reconcile the USD 4,000 order, including partial delivery, simultaneous receipt attempts, duplicate event keys, stock shortages and audit failure rollback. Verify relevant screens, printouts and direct links from the public-safe screen inventory before phase acceptance.
 
 P2A · Verified. Next work — P2B line-level purchasing and PO reservations.
+
+## P3 finance handoff
+
+APOLLO reviewed the P1 and P2 data contracts. Reuse the receipt and issue journals from P2. Verify P2 records before enabling settlement.
+
+- P3A. Keep journal validation inside each posting transaction. Manual journals require a Finance draft, independent Executive review and Finance posting. Preserve original amounts, source keys, locked rates, and linked reversals. Block integrated reversals without a domain inverse.
+- P3B. Recognize matched supplier invoices once, pay against outstanding balances and available funds, issue approved client invoices and accept partial receipts. Reconcile each statement row once by signed amount, date and reference.
+- P3C. Derive reports from dated postings and outstanding balances at the requested cutoff. Reconcile the filtered screen, printable version and parsed exports. Before payroll the golden scenario has bank USD 231,000, AR USD 15,000, costs USD 90,400, budget available USD 89,600, assets and equity USD 246,000, trial balance USD 336,400 per side and operating cash flow negative USD 55,400. The payroll-inclusive targets are in docs/06.
+
+P2B · Verified. Next work — P2C receipts, FIFO issues and three-way matching.

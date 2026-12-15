@@ -1,12 +1,13 @@
 {
-  "phase": "P2A",
+  "phase": "P2B",
   "status": "ready",
   "completedIds": [
     "P0",
     "P1-cloud",
-    "P2A"
+    "P2A",
+    "P2B"
   ],
-  "lastVerifiedCommit": "ee0099cbd9da87e2b1f85e2c91e56b464a370d87",
-  "nextTask": "P2B line-level purchasing and PO reservations.",
+  "lastVerifiedCommit": "a1974a0b704b739214b861a7cb33147a806ba89f",
+  "nextTask": "P2C receipts, FIFO issues and three-way matching.",
   "approvalRecord": "Owner approved 2026-12-15 with inclusive USD 500,000 threshold and Cloud-first handoff."
 }

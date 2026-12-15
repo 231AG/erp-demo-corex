@@ -543,18 +543,34 @@ export function ProjectWorkspace({
           </>
         )}
         {tab === "Purchases" &&
-          (requests.length ? (
-            requests.map((r) => (
-              <article key={r.id}>
-                <strong>{r.title}</strong>
-                <p>
-                  {money(r.cents)} USD · {r.status}
-                </p>
-              </article>
-            ))
-          ) : (
-            <p>No purchase requests for this project.</p>
+          data.purchasing.map((r) => (
+            <article key={r.id}>
+              <a href={"#/Purchasing/" + r.id}>
+                {r.id} · {r.title}
+              </a>{" "}
+              · {r.status}
+            </article>
           ))}
+        {tab === "Purchases" &&
+          data.orders.map((o) => (
+            <article key={o.id}>
+              <a href={"#/Purchasing/" + o.id}>{o.id}</a> · {o.status}
+            </article>
+          ))}
+        {tab === "Purchases" &&
+          (requests.length
+            ? requests.map((r) => (
+                <article key={r.id}>
+                  <small>General request</small>
+                  <strong>{r.title}</strong>
+                  <p>
+                    {money(r.cents)} USD · {r.status}
+                  </p>
+                </article>
+              ))
+            : !data.purchasing.length && (
+                <p>No purchase requests for this project.</p>
+              ))}
         {tab === "Documents" && (
           <details>
             <summary>{evidence}</summary>

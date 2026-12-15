@@ -403,3 +403,59 @@ summary {
 tfoot {
   font-weight: 650;
 }
+fieldset {
+  border: 1px solid #d6e0da;
+  border-radius: 5px;
+  margin: 13px 0;
+  padding: 10px 14px;
+}
+legend {
+  font-weight: 650;
+  color: #33584c;
+}
+input[type="checkbox"] {
+  width: auto;
+  min-width: 18px;
+  height: 18px;
+}
+form button + button {
+  margin-left: 5px;
+}
+@media print {
+  body {
+    background: white;
+  }
+  .layout {
+    display: block;
+  }
+  aside,
+  header,
+  .heading,
+  .tabs,
+  .notice,
+  .noPrint,
+  button,
+  form,
+  details:not([open]) {
+    display: none !important;
+  }
+  .body main,
+  .panel {
+    padding: 0;
+    max-width: none;
+    border: 0;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  td,
+  th {
+    white-space: normal;
+  }
+  .printRecord {
+    margin: 0;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}

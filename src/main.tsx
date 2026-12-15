@@ -1,3 +1,4 @@
+import { PurchasingView } from "./PurchasingView";
 import {
   ProjectWorkspace,
   ProjectDirectory,
@@ -11,9 +12,16 @@ import { money, type User } from "./model";
 import "./style.css";
 
 type Page =
-  "Overview" | "Projects" | "Approvals" | "People" | "Activity" | "Settings";
+  | "Purchasing"
+  | "Overview"
+  | "Projects"
+  | "Approvals"
+  | "People"
+  | "Activity"
+  | "Settings";
 const icons: Record<string, string> = {
   Overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  Purchasing: "M3 3h3l3 12h10l3-9H7 M10 20h1 M18 20h1",
   Projects: "M3 6h7l2 2h9v12H3z",
   Approvals: "M4 12l5 5L20 6",
   People:
@@ -118,7 +126,7 @@ function App() {
     state;
   const pages: Page[] = [
     "Overview",
-    ...(projects.length ? ["Projects" as Page] : []),
+    ...(projects.length ? ["Projects" as Page, "Purchasing" as Page] : []),
     ...([
       "Administrator",
       "Executive",
@@ -150,7 +158,10 @@ function App() {
     },
     {
       name: "Requests in review",
-      value: requests.filter((r) => r.status === "Review").length,
+      value:
+        requests.filter((r) => r.status === "Review").length +
+        state.purchasingReviews.length +
+        state.orderReviews.length,
       to: "Approvals",
     },
   ].filter((c) => (c.to ? pages.includes(c.to as Page) : state.finance));
@@ -327,6 +338,14 @@ function App() {
                 <ProjectProposals user={u} users={users} run={run} />
               </>
             ))}
+          {allowed && page === "Purchasing" && (
+            <PurchasingView
+              user={u}
+              projects={projects}
+              id={projectId}
+              run={run}
+            />
+          )}
           {allowed && page === "People" && (
             <section className="panel">
               <Search value={filter} change={setFilter} label="Search people" />
@@ -415,55 +434,69 @@ function App() {
               )}
               <section className="panel">
                 <h2>Approval register</h2>
-                {requests.length === 0 ? (
-                  <p>No requests in your scope.</p>
-                ) : (
-                  requests.map((r) => (
-                    <article key={r.id}>
-                      <strong>{r.title}</strong>
-                      <p>
-                        {money(r.cents)} USD · {r.project} · {r.status}
-                      </p>
-                      <small>
-                        {r.status === "Review"
-                          ? "Next reviewer: " + r.stages[r.decisions.length]
-                          : r.reason}{" "}
-                        · {r.decisions.length}/{r.stages.length} stages
-                      </small>
-                      {r.status === "Review" &&
-                        r.stages[r.decisions.length] === u.role &&
-                        !r.decisions.includes(user) && (
-                          <form
-                            onSubmit={(e) => {
-                              e.preventDefault();
-                              const d = new FormData(e.currentTarget);
-                              const approve =
-                                (e.nativeEvent as SubmitEvent).submitter
-                                  ?.textContent === "Approve";
-                              void run(
-                                () =>
-                                  decide(
-                                    db,
-                                    user,
-                                    r.id,
-                                    r.version,
-                                    approve,
-                                    String(d.get("reason")),
-                                  ),
-                                "Review decision recorded.",
-                              );
-                            }}
-                          >
-                            <label>
-                              Return reason
-                              <input name="reason" />
-                            </label>
-                            <button>Approve</button> <button>Return</button>
-                          </form>
-                        )}
-                    </article>
-                  ))
-                )}
+                {state.purchasingReviews.map((r) => (
+                  <article key={r.id}>
+                    <a href={"#/Purchasing/" + r.id}>
+                      {r.id} · {r.title}
+                    </a>{" "}
+                    · {r.status}
+                  </article>
+                ))}
+                {state.orderReviews.map((o) => (
+                  <article key={o.id}>
+                    <a href={"#/Purchasing/" + o.id}>{o.id}</a> · Order approval
+                  </article>
+                ))}
+                {requests.length === 0
+                  ? !state.purchasingReviews.length &&
+                    !state.orderReviews.length && (
+                      <p>No requests in your scope.</p>
+                    )
+                  : requests.map((r) => (
+                      <article key={r.id}>
+                        <strong>{r.title}</strong>
+                        <p>
+                          {money(r.cents)} USD · {r.project} · {r.status}
+                        </p>
+                        <small>
+                          {r.status === "Review"
+                            ? "Next reviewer: " + r.stages[r.decisions.length]
+                            : r.reason}{" "}
+                          · {r.decisions.length}/{r.stages.length} stages
+                        </small>
+                        {r.status === "Review" &&
+                          r.stages[r.decisions.length] === u.role &&
+                          !r.decisions.includes(user) && (
+                            <form
+                              onSubmit={(e) => {
+                                e.preventDefault();
+                                const d = new FormData(e.currentTarget);
+                                const approve =
+                                  (e.nativeEvent as SubmitEvent).submitter
+                                    ?.textContent === "Approve";
+                                void run(
+                                  () =>
+                                    decide(
+                                      db,
+                                      user,
+                                      r.id,
+                                      r.version,
+                                      approve,
+                                      String(d.get("reason")),
+                                    ),
+                                  "Review decision recorded.",
+                                );
+                              }}
+                            >
+                              <label>
+                                Return reason
+                                <input name="reason" />
+                              </label>
+                              <button>Approve</button> <button>Return</button>
+                            </form>
+                          )}
+                      </article>
+                    ))}
               </section>
             </>
           )}
