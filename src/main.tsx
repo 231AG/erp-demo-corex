@@ -1,3 +1,8 @@
+import {
+  ProjectWorkspace,
+  ProjectDirectory,
+  ProjectProposals,
+} from "./ProjectsView";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -128,7 +133,7 @@ function App() {
     "Activity",
     ...(threshold !== null ? ["Settings" as Page] : []),
   ];
-  const page = route || "Overview";
+  const [page = "Overview", projectId, tab] = (route || "Overview").split("/");
   const allowed = pages.includes(page as Page);
   const balance = (account: string) =>
     journals
@@ -154,7 +159,7 @@ function App() {
       .toLowerCase()
       .includes(filter.toLowerCase()),
   );
-  const projectTable = (
+  const projectTable = (rows: typeof projects) => (
     <div className="scroll">
       <table>
         <thead>
@@ -166,10 +171,12 @@ function App() {
           </tr>
         </thead>
         <tbody>
-          {visibleProjects.map((p) => (
+          {rows.map((p) => (
             <tr key={p.id}>
               <td>
-                <strong>{p.name}</strong>
+                <strong>
+                  <a href={"#/Projects/" + p.id}>{p.name}</a>
+                </strong>
                 <small>{p.id}</small>
               </td>
               <td>{p.area}</td>
@@ -186,7 +193,7 @@ function App() {
           ))}
         </tbody>
       </table>
-      {!visibleProjects.length && <p>No matching projects.</p>}
+      {!rows.length && <p>No matching projects.</p>}
     </div>
   );
   const activity = events.length ? (
@@ -281,7 +288,7 @@ function App() {
                 {projects.length > 0 && (
                   <section className="panel">
                     <h2>Project portfolio</h2>
-                    {projectTable}
+                    {projectTable(visibleProjects)}
                   </section>
                 )}
                 <section className="panel">
@@ -291,16 +298,35 @@ function App() {
               </div>
             </>
           )}
-          {allowed && page === "Projects" && (
-            <section className="panel">
-              <Search
-                value={filter}
-                change={setFilter}
-                label="Search projects"
-              />
-              {projectTable}
-            </section>
-          )}
+          {allowed &&
+            page === "Projects" &&
+            (projectId ? (
+              projects.some((p) => p.id === projectId) ? (
+                <ProjectWorkspace
+                  project={projects.find((p) => p.id === projectId)!}
+                  user={u}
+                  tab={tab}
+                  run={run}
+                />
+              ) : (
+                <p>Project unavailable in this account.</p>
+              )
+            ) : (
+              <>
+                <section className="panel">
+                  <Search
+                    value={filter}
+                    change={setFilter}
+                    label="Search projects"
+                  />
+                  <ProjectDirectory
+                    projects={visibleProjects}
+                    render={projectTable}
+                  />
+                </section>
+                <ProjectProposals user={u} users={users} run={run} />
+              </>
+            ))}
           {allowed && page === "People" && (
             <section className="panel">
               <Search value={filter} change={setFilter} label="Search people" />

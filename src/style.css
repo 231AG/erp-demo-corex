@@ -357,3 +357,49 @@ article p {
     min-height: 44px;
   }
 }
+a {
+  color: #10665d;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 16px;
+}
+.fields input,
+.fields select {
+  width: 100%;
+}
+.projectTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.projectTitle h2 {
+  font-size: 25px;
+  margin: 2px 0;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-top: 1px solid #d9e3dc;
+  padding-top: 12px;
+}
+.tabs a {
+  color: #234e47;
+  padding: 6px 10px;
+}
+.tabs a[aria-current],
+.tabs a:hover {
+  background: #e4eee9;
+  color: #123d34;
+}
+summary {
+  cursor: pointer;
+  color: #18594d;
+  padding: 9px 0;
+}
+tfoot {
+  font-weight: 650;
+}

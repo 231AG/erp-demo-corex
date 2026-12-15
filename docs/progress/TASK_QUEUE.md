@@ -18,3 +18,5 @@ APOLLO reviewed the foundation model on 2026-12-15. Before P2 coding, check thes
 3. In one transaction, move an accepted receipt's value from the open PO reservation to received-unissued stock. When 200 of 500 units arrive at USD 8, the two reserves are USD 2,400 and USD 1,600. Rejected units do not consume accepted quantity. Stock issue consumes project-specific FIFO lots and recognizes cost once.
 4. Match invoices against the cumulative accepted and previously invoiced quantity, supplier, currency and unit price. Require independent review. Preserve mismatch and correction history. P3 will exercise the payable, settlement and ledger drill-through.
 5. Reconcile the USD 4,000 order, including partial delivery, simultaneous receipt attempts, duplicate event keys, stock shortages and audit failure rollback. Verify relevant screens, printouts and direct links from the public-safe screen inventory before phase acceptance.
+
+P2A · Verified. Next work — P2B line-level purchasing and PO reservations.

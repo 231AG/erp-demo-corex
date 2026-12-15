@@ -1,3 +1,11 @@
+import {
+  lines,
+  initialPlan,
+  type Plan,
+  type Proposal,
+  type Report,
+  type Reservation,
+} from "./projects";
 import Dexie, { type Table } from "dexie";
 import {
   type Employee,
@@ -21,6 +29,10 @@ export class Workspace extends Dexie {
   events!: Table<Event, number>;
   catalog!: Table<{ id: string; kind: string; name: string }, string>;
   settings!: Table<{ id: string; value: number }, string>;
+  plans!: Table<Plan, string>;
+  proposals!: Table<Proposal, string>;
+  reports!: Table<Report, string>;
+  reservations!: Table<Reservation, string>;
   constructor(name = "corex-workspace") {
     super(name);
     this.version(1).stores({
@@ -33,6 +45,17 @@ export class Workspace extends Dexie {
       catalog: "id,kind",
       settings: "id",
     });
+    this.version(2)
+      .stores({
+        plans: "id",
+        proposals: "id,author,status",
+        reports: "id,project,status",
+        reservations: "id,project",
+      })
+      .upgrade(async (tx) => {
+        const projects: Project[] = await tx.table("projects").toArray();
+        await tx.table("plans").bulkAdd(projects.map(initialPlan));
+      });
     this.on("populate", () => seed(this));
   }
 }
@@ -94,6 +117,7 @@ async function seed(db: Workspace) {
     budget: i === 0 ? 18000000 : 0,
   }));
   await db.projects.bulkAdd(projects);
+  await db.plans.bulkAdd(projects.map(initialPlan));
   const staff: Employee[] = [];
   [72, 48, 36, 28, 24, 18, 12, 10].forEach((count, i) => {
     for (let n = 0; n < count; n++) {
@@ -299,6 +323,12 @@ export async function post(db: Workspace, user: string, j: Journal) {
           (l.project && !(await db.projects.get(l.project)))
         )
           throw Error("A valid project is required.");
+        if (
+          ["5000", "5100"].includes(l.account) &&
+          l.budgetLine !== undefined &&
+          !lines.some((k) => k === l.budgetLine)
+        )
+          throw Error("Unknown project budget line.");
         dr += l.debit;
         cr += l.credit;
       }
